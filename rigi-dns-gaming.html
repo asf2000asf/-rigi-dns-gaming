@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>RIGI DNS GAMING</title>
+<style>
+:root{color-scheme:dark;--bg:#080d1c;--panel:#111b30;--line:#293d61;--cyan:#55d8ff;--muted:#aabbd9}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#17264a 0,#080d1c 55%);color:#fff;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{text-align:center;padding:34px 16px 28px;background:linear-gradient(135deg,#101f43dd,#17102edd);border-bottom:1px solid #263b68}
+.logo{font-size:clamp(24px,5vw,34px);font-weight:800;color:var(--cyan);letter-spacing:.5px}
+header p{color:var(--muted);font-size:13px}
+main{max-width:920px;margin:25px auto;padding:0 16px 40px}
+.note{background:#14213a;border:1px solid #263b60;padding:14px 16px;border-radius:13px;color:#c8d8f5;font-size:13px;line-height:2}
+h2{font-size:19px;margin:25px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:linear-gradient(145deg,#14213a,#0e172a);border:1px solid var(--line);padding:18px;border-radius:16px;box-shadow:0 10px 28px #0003}
+.card h3{color:var(--cyan);margin:0 0 9px}
+.tag{color:#a7c6ec;font-size:12px}
+.ip{background:#080f20;border:1px solid #1c2b49;padding:11px;border-radius:8px;direction:ltr;text-align:center;margin:9px 0;font:600 16px ui-monospace,monospace}
+button{border:0;border-radius:9px;padding:11px 14px;cursor:pointer;font-weight:bold;font-family:inherit}
+.copy{background:#087fb0;color:white;width:100%;margin-top:5px}
+.copy:hover{background:#0b91c5}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.secondary{background:#233653;color:#e8f2ff}
+.status{font-size:12px;color:#9eb6d8;margin-top:9px;min-height:18px}
+footer{text-align:center;color:#8293b2;padding:28px 12px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">⚡ RIGI DNS GAMING</div>
+  <h2>پنل DNS گیمینگ پابجی</h2>
+  <p>فروشگاه کانفیگ ریگی | نسخه 1.0</p>
+</header>
+<main>
+  <div class="note">🎮 به پنل DNS ریگی خوش آمدید. یک سرویس DNS را انتخاب و آدرس آن را کپی کنید. این پنل فقط آدرس‌ها را نمایش می‌دهد و تنظیمات شبکه گوشی را خودکار تغییر نمی‌دهد.</div>
+  <h2>🌐 فهرست DNSهای عمومی</h2>
+  <section class="cards">
+    <article class="card">
+      <h3>Cloudflare DNS</h3><span class="tag">سرویس عمومی</span>
+      <div class="ip">1.1.1.1</div><div class="ip">1.0.0.1</div>
+      <button class="copy" data-ip="1.1.1.1">کپی DNS اصلی</button><div class="status" aria-live="polite"></div>
+    </article>
+    <article class="card">
+      <h3>Google DNS</h3><span class="tag">سرویس عمومی</span>
+      <div class="ip">8.8.8.8</div><div class="ip">8.8.4.4</div>
+      <button class="copy" data-ip="8.8.8.8">کپی DNS اصلی</button><div class="status" aria-live="polite"></div>
+    </article>
+    <article class="card">
+      <h3>Quad9 DNS</h3><span class="tag">سرویس عمومی</span>
+      <div class="ip">9.9.9.9</div><div class="ip">149.112.112.112</div>
+      <button class="copy" data-ip="9.9.9.9">کپی DNS اصلی</button><div class="status" aria-live="polite"></div>
+    </article>
+  </section>
+  <h2>📱 راهنمای استفاده</h2>
+  <div class="note">۱. آدرس DNS را کپی کن.<br>۲. تنظیمات شبکه گوشی را باز کن.<br>۳. در صورت پشتیبانی شبکه، DNS را در بخش مربوط وارد کن.<br>۴. اتصال اینترنت را دوباره بررسی کن.</div>
+  <div class="note" style="margin-top:14px">⚠️ نکته: DNS به‌تنهایی تضمین‌کننده کاهش پینگ پابجی نیست. زمان پاسخ DNS با پینگ داخل بازی تفاوت دارد و نتیجه به اپراتور، منطقه و مسیر شبکه بستگی دارد.</div>
+  <div class="actions"><button class="secondary" id="copyAll">کپی هر سه DNS اصلی</button></div>
+</main>
+<footer>RIGI DNS GAMING © 2026<br>ساخته‌شده برای فروشگاه کانفیگ ریگی</footer>
+<script>
+async function copyText(value, status){
+  try{
+    if(navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(value);
+    else {
+      const t=document.createElement('textarea'); t.value=value; t.style.position='fixed'; t.style.opacity='0';
+      document.body.appendChild(t); t.select();
+      if(!document.execCommand('copy')) throw new Error('copy failed');
+      t.remove();
+    }
+    status.textContent='کپی شد: '+value;
+  }catch(e){status.textContent='کپی خودکار انجام نشد؛ آدرس را دستی انتخاب کن.';}
+}
+document.querySelectorAll('[data-ip]').forEach(btn=>{
+  btn.addEventListener('click',()=>copyText(btn.dataset.ip,btn.nextElementSibling));
+});
+document.getElementById('copyAll').addEventListener('click',()=>{
+  const status=document.querySelector('.cards .card .status');
+  copyText('Cloudflare: 1.1.1.1, 1.0.0.1\\nGoogle: 8.8.8.8, 8.8.4.4\\nQuad9: 9.9.9.9, 149.112.112.112',status);
+});
+</script>
+</body>
+</html>
